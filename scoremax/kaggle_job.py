@@ -1,12 +1,26 @@
 import argparse
+import base64
+import io
 import json
+import tarfile
 from pathlib import Path
 
-TEMPLATE = '''import glob, os, subprocess, sys, time
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def bundle():
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:gz") as tar:
+        for path in [*sorted((ROOT / "scoremax").glob("*.py")), *sorted((ROOT / "scoremax" / "pseudo").glob("*.csv")), ROOT / "data" / "folds.csv"]:
+            tar.add(path, arcname=str(path.relative_to(ROOT)))
+    return base64.b64encode(buffer.getvalue()).decode()
+
+
+TEMPLATE = '''import base64, glob, io, os, subprocess, sys, tarfile, time
 JOBS = {jobs}
-BRANCH = "{branch}"
+BUNDLE = "{bundle}"
 subprocess.run("pip install -q -U timm", shell=True)
-subprocess.run(f"git clone -q -b {{BRANCH}} https://github.com/vumenira/CNN_for_multilabel_classification.git /tmp/repo", shell=True, check=True)
+tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode="r:gz").extractall("/tmp/repo")
 data = os.path.dirname(sorted(glob.glob("/kaggle/input/**/test.csv", recursive=True))[0])
 print("data", data, os.listdir(data), flush=True)
 env = dict(os.environ, DATA_DIR=data, CACHE_DIR="/tmp/cache", OUT_DIR="/kaggle/working/out", PYTHONPATH="/tmp/repo")
@@ -41,7 +55,7 @@ if __name__ == "__main__":
     folder = Path(a.dir)
     folder.mkdir(parents=True, exist_ok=True)
     jobs = [a.gpu0] + ([a.gpu1] if a.gpu1 else [])
-    (folder / "job.py").write_text(TEMPLATE.format(jobs=json.dumps(jobs), branch=a.branch))
+    (folder / "job.py").write_text(TEMPLATE.format(jobs=json.dumps(jobs), bundle=bundle()))
     meta = {
         "id": f"vumenira/{a.slug}",
         "title": a.slug,
