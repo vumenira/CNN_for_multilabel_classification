@@ -89,11 +89,15 @@ if __name__ == "__main__":
     runs, oof, test = ensemble(a.runs, a.space)
     for name, _, o, _ in runs:
         print(line(name, o, y))
-    if len(runs) > 1:
+    common = (~np.isnan(oof).any(1)).any()
+    if len(runs) > 1 and common:
         print(line("ENSEMBLE", oof, y))
-    thr, ranges = best_thresholds(oof, y)
-    print("OOF thresholds", dict(zip(LABELS, thr.tolist())), "ranges", ranges)
-    use = np.array(a.thr) if a.thr else np.clip(thr * a.thr_scale, 0.02, 0.98)
+    if common:
+        thr, ranges = best_thresholds(oof, y)
+        print("OOF thresholds", dict(zip(LABELS, thr.tolist())), "ranges", ranges)
+    use = np.array(a.thr) if a.thr or not common else np.clip(thr * a.thr_scale, 0.02, 0.98)
+    if use is None or use.ndim == 0:
+        use = np.array([0.2, 0.3, 0.3, 0.3, 0.3])
     best = load_submission(BEST)
     p = sigmoid(test)
     gray = ((p >= 0.05) & (p < 0.95)).sum(0)

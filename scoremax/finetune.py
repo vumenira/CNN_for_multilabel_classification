@@ -117,6 +117,8 @@ def run_fold(a, fold, folds, pseudo, run_dir):
     )
     model, mean, std = create(a.model, a.size, num_classes=len(LABELS), drop_path_rate=a.drop_path)
     model = model.to(dev)
+    if a.grad_ckpt:
+        model.set_grad_checkpointing(True)
     if dev.type == "cuda" and not hasattr(model, "pos_embed"):
         model = model.to(memory_format=torch.channels_last)
     optimizer = build_optimizer(model, a.lr, a.head_lr, a.wd, a.layer_decay)
@@ -233,6 +235,7 @@ if __name__ == "__main__":
     ap.add_argument("--save-emb", type=int, default=1)
     ap.add_argument("--crops", type=int, default=1)
     ap.add_argument("--mosaic", type=float, default=0.0)
+    ap.add_argument("--grad-ckpt", type=int, default=0)
     ap.add_argument("--limit", type=int)
     a = ap.parse_args()
     run_dir = OUT / a.name
