@@ -21,7 +21,7 @@ COMBOS = np.array(
 )
 
 
-OPEN_COMBOS = np.vstack([COMBOS, [[1, 1, 0, 1, 1], [1, 1, 1, 1, 1]]])
+OPEN_COMBOS = np.vstack([COMBOS, [[1, 1, 0, 1, 1], [1, 1, 1, 1, 1], [1, 1, 0, 0, 1]]])
 
 
 def sigmoid(z):
