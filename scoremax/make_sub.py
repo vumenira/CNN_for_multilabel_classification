@@ -11,7 +11,8 @@ BEST = ROOT / "data" / "pretrained_model_results" / "submission_combos.csv"
 
 
 def load(spec):
-    name, _, weight = spec.partition(":")
+    parts = spec.split(":")
+    name, weight, mask = parts[0], float(parts[1]) if len(parts) > 1 and parts[1] else 1.0, parts[2] if len(parts) > 2 else None
     kind = "ema"
     if "@" in name:
         name, kind = name.split("@")
@@ -20,18 +21,23 @@ def load(spec):
         oof, test = np.load(run / "oof.npy"), np.load(run / "test.npy")
     else:
         oof, test = collect(name, kind)
-    return name, float(weight or 1), oof, test
+    rows = np.full(len(test), weight)
+    if mask:
+        seen = set(pd.read_csv(ROOT / "scoremax" / "pseudo" / f"{mask}.csv").image_id)
+        rows[np.array([i in seen for i in test_ids()])] = 0.0
+    return name, weight, oof, test, rows
 
 
 def ensemble(specs, space="logit"):
-    runs = [load(s) for s in specs]
+    loaded = [load(s) for s in specs]
+    runs = [(n, w, o, t) for n, w, o, t, _ in loaded]
     total = sum(w for _, w, _, _ in runs)
-    if space == "logit":
-        oof = sum(w * o for _, w, o, _ in runs) / total
-        test = sum(w * t for _, w, _, t in runs) / total
-    else:
-        oof = logit(sum(w * sigmoid(o) for _, w, o, _ in runs) / total)
-        test = logit(sum(w * sigmoid(t) for _, w, _, t in runs) / total)
+    to = (lambda z: z) if space == "logit" else sigmoid
+    back = (lambda z: z) if space == "logit" else logit
+    with np.errstate(invalid="ignore"):
+        oof = back(sum(w * to(o) for _, w, o, _ in runs) / total)
+    den = sum(r for *_, r in loaded)
+    test = back(sum(r[:, None] * to(t) for _, _, _, t, r in loaded) / den[:, None])
     return runs, oof, test
 
 
