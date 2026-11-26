@@ -134,7 +134,7 @@ def run_fold(a, fold, folds, pseudo, run_dir):
     val_ds = Images("train", val_rows)
     for epoch in range(a.epochs):
         model.train()
-        start, running = time.time(), 0.0
+        start, running, skipped = time.time(), 0.0, 0
         for x, y in loader:
             set_lr(optimizer, step, total, warmup)
             x = to_float(x.to(dev, non_blocking=True))
@@ -147,18 +147,28 @@ def run_fold(a, fold, folds, pseudo, run_dir):
             with autocast(dev):
                 loss = F.binary_cross_entropy_with_logits(model(x).float(), y)
             optimizer.zero_grad(set_to_none=True)
-            scaler.scale(loss).backward()
-            scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            scaler.step(optimizer)
-            scaler.update()
-            if ema is not None:
-                ema.update(model, step=step)
-            running += loss.item()
+            value = loss.item()
+            if math.isfinite(value):
+                scaler.scale(loss).backward()
+                scaler.unscale_(optimizer)
+                norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                if torch.isfinite(norm):
+                    scaler.step(optimizer)
+                    running += value
+                else:
+                    optimizer.zero_grad(set_to_none=True)
+                    skipped += 1
+                scaler.update()
+                if ema is not None and torch.isfinite(norm):
+                    ema.update(model, step=step)
+            else:
+                skipped += 1
             step += 1
             if a.limit and step % 5 == 0:
                 print(f"  step {step} loss {loss.item():.4f}", flush=True)
-        row = {"epoch": epoch, "train_loss": running / len(loader), "seconds": round(time.time() - start)}
+        row = {"epoch": epoch, "train_loss": running / max(1, len(loader) - skipped), "seconds": round(time.time() - start)}
+        if skipped:
+            row["non_finite_steps"] = skipped
         if len(val_rows) and (epoch == a.epochs - 1 or a.val_every):
             row["raw"] = scores(predict(model, val_ds, a.size, mean, std, a.bs * 2, dev), y_all[val_rows])
             if ema is not None:
