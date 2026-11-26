@@ -70,12 +70,12 @@ def crop_views(model, split, rows, logits, size, mean, std, batch_size, dev, flo
     return keep, np.stack(views) if views else np.zeros((len(VIEWS), 0, len(LABELS)), np.float32)
 
 
-def mosaic(x, y, p_named, p_other):
+def mosaic(x, y, p_named, p_other, any_combo=False):
     b, dev = x.shape[0], x.device
     perm = torch.randperm(b, device=dev)
     both = torch.maximum(y, y[perm])
     hard = (both > 0.5).float()
-    allowed = torch.isin((hard * BITS.to(dev)).sum(1).long(), ALLOWED.to(dev))
+    allowed = torch.isin((hard * BITS.to(dev)).sum(1).long(), ALLOWED.to(dev)) | any_combo
     named = hard[:, 2:].any(1)
     take = allowed & (perm != torch.arange(b, device=dev)) & (torch.rand(b, device=dev) < torch.where(named, p_named, p_other))
     if not take.any():
@@ -140,7 +140,7 @@ def run_fold(a, fold, folds, pseudo, run_dir):
             x = to_float(x.to(dev, non_blocking=True))
             y = y.to(dev)
             if a.mosaic:
-                x, y = mosaic(x, y, a.mosaic, a.mosaic / 5)
+                x, y = mosaic(x, y, a.mosaic, a.mosaic / 5, bool(a.mosaic_any))
             x = normalize(augment(x, a.size, scale=(a.scale, 1.0)), mean, std)
             if a.smooth:
                 y = y * (1 - a.smooth) + 0.5 * a.smooth
@@ -236,6 +236,7 @@ if __name__ == "__main__":
     ap.add_argument("--crops", type=int, default=1)
     ap.add_argument("--mosaic", type=float, default=0.0)
     ap.add_argument("--grad-ckpt", type=int, default=0)
+    ap.add_argument("--mosaic-any", type=int, default=0)
     ap.add_argument("--limit", type=int)
     a = ap.parse_args()
     run_dir = OUT / a.name

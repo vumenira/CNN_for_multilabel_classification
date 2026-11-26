@@ -21,6 +21,9 @@ COMBOS = np.array(
 )
 
 
+OPEN_COMBOS = np.vstack([COMBOS, [[1, 1, 0, 1, 1], [1, 1, 1, 1, 1]]])
+
+
 def sigmoid(z):
     return 1 / (1 + np.exp(-z))
 
@@ -90,7 +93,8 @@ def best_thresholds(oof, y=None, grid=np.round(np.arange(0.02, 0.981, 0.01), 2))
 def decode(logits, thresholds, combos=True):
     z = logits - logit(np.asarray(thresholds))[None]
     if combos:
-        return COMBOS[(z @ COMBOS.T).argmax(1)]
+        table = OPEN_COMBOS if isinstance(combos, str) else COMBOS
+        return table[(z @ table.T).argmax(1)]
     pred = (z >= 0).astype(int)
     pred[:, 0] |= pred[:, 2] | pred[:, 3]
     pred[:, 1] |= pred[:, 4]

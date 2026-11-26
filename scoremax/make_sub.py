@@ -56,10 +56,10 @@ def describe(pred):
     return f"positives {dict(zip(LABELS, pred.sum(0).tolist()))} Moris&Motya {both}"
 
 
-def pseudo(test, lo, hi, others, share=0.8, seed=0):
+def pseudo(test, lo, hi, others, share=0.8, seed=0, combos=True):
     p = sigmoid(test)
     confident = ((p <= lo) | (p >= hi)).all(1)
-    pred = decode(test, [0.5] * 5)
+    pred = decode(test, [0.5] * 5, combos=combos)
     named = np.zeros(len(p), bool)
     for c in (2, 3, 4):
         quota = int(share * p[:, c].sum())
