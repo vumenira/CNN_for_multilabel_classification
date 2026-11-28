@@ -51,6 +51,7 @@ if __name__ == "__main__":
         for t in (0.3, 0.4, 0.5):
             pred = decode(test, [0.2, 0.3, t, t, t], combos="open")
             write_submission(pred, OUT / "subs" / f"d5_{tag}_t{int(t * 100)}.csv")
+            write_submission(decode(test, [0.5, 0.5, t, t, t], combos="open"), OUT / "subs" / f"d5_{tag}_t{int(t * 100)}_cd50.csv")
             named = np.flatnonzero((reference[:, 2:] != pred[:, 2:]).any(1))
             other = int((reference[:, :2] != pred[:, :2]).any(1).sum())
             known = sum(code(pred[r]) == v for r, v in KNOWN.items())
