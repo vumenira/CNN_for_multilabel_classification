@@ -118,6 +118,7 @@
 | 06:30 (28.11) | `scoremax-m` завершено (6 год 20 хв): `eva02b448_p5m` 5 фолдів (OOF: 2 FN Moris, 1 FP Biatrix), `cnxb384_p5m_s7` фолди 0–1; з Colab забрано фолди 2–3, фолд 4 рахується. Запущено другий раунд Kaggle (`scoremax/launch_28b.sh`): `scoremax-n` — ConvNeXtV2-B in22k + r5 (5 фолдів, bs 12); `scoremax-o` — ViT-B/16 AugReg in21k + r5 (5 фолдів) і другий seed ConvNeXt-L in22k (фолди 0–1). Використано ~10.6 з 30 год квоти |
 | 07:22 (28.11) | `cnxb384_p5m_s7` готовий на 5 фолдах (OOF: 1 FN Moris, 1 FP Biatrix; F1 Cat 0.9983, Dog 0.9976). Colab T4: запущено `cnxl384_in22k_p5m_s7` фолди 2–4. Ядра `scoremax-n` і `scoremax-o` 55 хв у черзі Kaggle (QUEUED) |
 | 08:50 (28.11) | Ядра `scoremax-n` і `scoremax-o` стартували після ~2 год у черзі Kaggle (квота була в нормі: 20 з 30 год). Спроба взяти A100/L4 на Colab: Service Unavailable. Colab T4: `cnxl384_in22k_p5m_s7` фолд 2, 5 епох із 6 |
+| 12:43 (28.11) | Обрив мережі на ноутбуці ~09:50–12:35 UTC: сесію Colab `t1` втрачено разом із незавершеним фолдом 3 `cnxl384_in22k_p5m_s7` (фолд 2 забрано раніше). Нова сесія `t2` (T4; A100 недоступна) рахує фолди 3–4. Kaggle-ядра `scoremax-n`, `scoremax-o` працюють; квоти використано 18.1 з 30 год. Баланс Colab 66 CU |
 
 ## Сабміти
 
