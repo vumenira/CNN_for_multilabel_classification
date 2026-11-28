@@ -26,8 +26,9 @@ CANDIDATES = {
     "L_D_in22k_new": D + ["inl_p5", "in22k_p5s"],
     "M_in22k2x": (D + ["inl_p5", "in22k_p5s"], {"in22k": 2, "in22k_p5": 2, "in22k_p5s": 2, "inl_p5": 2}),
     "N_in22k_evabase": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5"],
-    "P_in21k_all": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5", "inl_p5s", "v2_p5", "vit21k_p5"],
-    "Q_D_in21k_all": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "vit21k_p5"],
+    "P_in21k_all": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5", "inl_p5s", "v2_p5"],
+    "Q_D_in21k_all": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5"],
+    "R_Q_vit": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "vit21k_p5"],
 }
 KNOWN = {807: "Co", 17152: "C", 14108: "Co", 335: "Db", 12862: "Cmo", 12733: "Co"}
 
