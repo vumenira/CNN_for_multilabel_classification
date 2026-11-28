@@ -53,6 +53,8 @@ if __name__ == "__main__":
     for tag, names in CANDIDATES.items():
         names, weights = names if isinstance(names, tuple) else (names, {})
         names = [n for n in names if available(n)]
+        if not names:
+            continue
         _, _, test = ensemble(specs(names, weights), "prob")
         np.save(OUT / "subs" / f"logits_d5_{tag}.npy", test)
         for t in (0.3, 0.4, 0.5):
