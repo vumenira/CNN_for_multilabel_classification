@@ -116,6 +116,7 @@
 | 03:55 (28.11) | `cnxl384_in22k_p5m` фолди 0–2 забрано з Colab; фолди 3–4 рахує `scoremax-l`. Colab T4 переключено на `cnxb384_p5m_s7` фолди 2–4 (другий seed ConvNeXt-B in22k + r5). З трьома фолдами ConvNeXt-L in22k усі варіанти «№16 + нові родини» при порозі 0.4 зберігають іменні мітки №16 |
 | 04:25 (28.11) | `scoremax-l` завершено (4 год 20 хв): `cnxl384_in22k_p5m` тепер 5 фолдів (OOF: 1 FN Moris, 1 FP Biatrix; F1 Cat 0.9983, Dog 0.9977), `cnxb_clip384_p5m` 5 фолдів (OOF: 1 FN Moris, 1 FP Biatrix). Colab T4: перший старт `cnxb384_p5m_s7` зірвався (pkill убив власну оболонку), перезапущено о 03:57, фолд 2 рахується |
 | 06:30 (28.11) | `scoremax-m` завершено (6 год 20 хв): `eva02b448_p5m` 5 фолдів (OOF: 2 FN Moris, 1 FP Biatrix), `cnxb384_p5m_s7` фолди 0–1; з Colab забрано фолди 2–3, фолд 4 рахується. Запущено другий раунд Kaggle (`scoremax/launch_28b.sh`): `scoremax-n` — ConvNeXtV2-B in22k + r5 (5 фолдів, bs 12); `scoremax-o` — ViT-B/16 AugReg in21k + r5 (5 фолдів) і другий seed ConvNeXt-L in22k (фолди 0–1). Використано ~10.6 з 30 год квоти |
+| 07:22 (28.11) | `cnxb384_p5m_s7` готовий на 5 фолдах (OOF: 1 FN Moris, 1 FP Biatrix; F1 Cat 0.9983, Dog 0.9976). Colab T4: запущено `cnxl384_in22k_p5m_s7` фолди 2–4. Ядра `scoremax-n` і `scoremax-o` 55 хв у черзі Kaggle (QUEUED) |
 
 ## Сабміти
 
