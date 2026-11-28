@@ -16,6 +16,10 @@ NEW = {
     "vit21k_p5": ["vitb_augreg384_p5m:1:r5"],
     "inl": ["cnxl384_in22k_m:1"],
     "in22k_m": ["cnxb384_m:1"],
+    "in22k_p5a": ["cnxb384_p5a:1:r5a"],
+    "in22k_p5b": ["cnxb384_p5b:1:r5b"],
+    "inl_p5a": ["cnxl384_in22k_p5a:1:r5a"],
+    "inl_p5b": ["cnxl384_in22k_p5b:1:r5b"],
 }
 build_d4.FAMILIES.update(NEW)
 D = ["evab", "evab_p3", "evab_p5", "in22k", "in22k_p5"]
@@ -32,6 +36,9 @@ CANDIDATES = {
     "Q_D_in21k_all": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5"],
     "S_Q_base": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "inl", "in22k_m"],
     "T_N_base": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5", "inl_p5s", "inl", "in22k_m"],
+    "V_Q_cross": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "in22k_p5a", "in22k_p5b", "inl_p5a", "inl_p5b"],
+    "W_N_cross": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5", "inl_p5s", "in22k_p5a", "in22k_p5b", "inl_p5a", "inl_p5b"],
+    "X_cross_only": ["in22k_p5a", "in22k_p5b", "inl_p5a", "inl_p5b"],
     "R_Q_vit": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "vit21k_p5"],
 }
 KNOWN = {807: "Co", 17152: "C", 14108: "Co", 335: "Db", 12862: "Cmo", 12733: "Co"}
