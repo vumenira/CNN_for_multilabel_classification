@@ -11,6 +11,9 @@ NEW = {
     "clipb_p5": ["cnxb_clip384_p5m:1:r5"],
     "evab_p5c": ["eva02b448_p5m:1:r5"],
     "in22k_p5s": ["cnxb384_p5m_s7:1:r5"],
+    "inl_p5s": ["cnxl384_in22k_p5m_s7:1:r5"],
+    "v2_p5": ["cnxv2b384_p5m:1:r5"],
+    "vit21k_p5": ["vitb_augreg384_p5m:1:r5"],
 }
 build_d4.FAMILIES.update(NEW)
 D = ["evab", "evab_p3", "evab_p5", "in22k", "in22k_p5"]
@@ -21,6 +24,10 @@ CANDIDATES = {
     "J_in22k_only": ["in22k", "in22k_p5", "inl_p5", "in22k_p5s"],
     "K_evab_in22k_r5": ["evab", "evab_p5", "evab_p5c", "in22k", "in22k_p5", "inl_p5", "in22k_p5s"],
     "L_D_in22k_new": D + ["inl_p5", "in22k_p5s"],
+    "M_in22k2x": (D + ["inl_p5", "in22k_p5s"], {"in22k": 2, "in22k_p5": 2, "in22k_p5s": 2, "inl_p5": 2}),
+    "N_in22k_evabase": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5"],
+    "P_in21k_all": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5", "inl_p5s", "v2_p5", "vit21k_p5"],
+    "Q_D_in21k_all": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "vit21k_p5"],
 }
 KNOWN = {807: "Co", 17152: "C", 14108: "Co", 335: "Db", 12862: "Cmo", 12733: "Co"}
 
@@ -32,13 +39,14 @@ def available(name):
 if __name__ == "__main__":
     reference = load_submission(OUT / "subs" / "d4_D_evab_in22k_t40.csv")
     for tag, names in CANDIDATES.items():
+        names, weights = names if isinstance(names, tuple) else (names, {})
         names = [n for n in names if available(n)]
-        _, _, test = ensemble(specs(names, {}), "prob")
+        _, _, test = ensemble(specs(names, weights), "prob")
         np.save(OUT / "subs" / f"logits_d5_{tag}.npy", test)
         for t in (0.3, 0.4, 0.5):
             pred = decode(test, [0.2, 0.3, t, t, t], combos="open")
             write_submission(pred, OUT / "subs" / f"d5_{tag}_t{int(t * 100)}.csv")
             named = np.flatnonzero((reference[:, 2:] != pred[:, 2:]).any(1))
-            other = int((reference[:, :2] != pred[:, :2]).any(1).sum()) 
+            other = int((reference[:, :2] != pred[:, :2]).any(1).sum())
             known = sum(code(pred[r]) == v for r, v in KNOWN.items())
             print(f"{tag:16s} {len(names)} fam thr {t}: named {pred[:, 2:].sum(0).tolist()} known {known}/6 | vs D: cat/dog rows {other}, named {len(named)}: " + " ".join(f"{i}:{code(reference[i])}>{code(pred[i])}" for i in named[:12]))
