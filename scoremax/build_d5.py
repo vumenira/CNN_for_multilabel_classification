@@ -14,6 +14,8 @@ NEW = {
     "inl_p5s": ["cnxl384_in22k_p5m_s7:1:r5"],
     "v2_p5": ["cnxv2b384_p5m:1:r5"],
     "vit21k_p5": ["vitb_augreg384_p5m:1:r5"],
+    "inl": ["cnxl384_in22k_m:1"],
+    "in22k_m": ["cnxb384_m:1"],
 }
 build_d4.FAMILIES.update(NEW)
 D = ["evab", "evab_p3", "evab_p5", "in22k", "in22k_p5"]
@@ -28,6 +30,8 @@ CANDIDATES = {
     "N_in22k_evabase": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5"],
     "P_in21k_all": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5", "inl_p5s", "v2_p5"],
     "Q_D_in21k_all": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5"],
+    "S_Q_base": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "inl", "in22k_m"],
+    "T_N_base": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5", "inl_p5s", "inl", "in22k_m"],
     "R_Q_vit": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "vit21k_p5"],
 }
 KNOWN = {807: "Co", 17152: "C", 14108: "Co", 335: "Db", 12862: "Cmo", 12733: "Co"}
