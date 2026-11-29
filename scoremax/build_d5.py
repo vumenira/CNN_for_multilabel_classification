@@ -37,6 +37,8 @@ CANDIDATES = {
     "S_Q_base": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "inl", "in22k_m"],
     "T_N_base": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5", "inl_p5s", "inl", "in22k_m"],
     "V_Q_cross": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "in22k_p5a", "in22k_p5b", "inl_p5a", "inl_p5b"],
+    "Y_Q_cross3": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "in22k_p5a", "inl_p5a", "inl_p5b"],
+    "Z_N_cross3": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5", "inl_p5s", "v2_p5", "in22k_p5a", "inl_p5a", "inl_p5b"],
     "W_N_cross": ["evab", "in22k", "in22k_p5", "in22k_p5s", "inl_p5", "inl_p5s", "in22k_p5a", "in22k_p5b", "inl_p5a", "inl_p5b"],
     "X_cross_only": ["in22k_p5a", "in22k_p5b", "inl_p5a", "inl_p5b"],
     "R_Q_vit": D + ["inl_p5", "in22k_p5s", "inl_p5s", "v2_p5", "vit21k_p5"],
