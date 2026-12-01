@@ -3,6 +3,8 @@
 Kaggle [cats-and-dogs](https://www.kaggle.com/competitions/cats-and-dogs) ("Cats and Dogs++").
 Each photo has 5 binary labels: **Cat, Dog, Moris, Motya, Biatrix**. Moris and Motya are two particular cats and Biatrix is a particular dog. The metric is **macro F1** over the 5 labels.
 
+> **You are on the `scoremax` branch.** It adds the folder [`scoremax/`](scoremax/) with the best-scoring solution: an ensemble of 48 fine-tuned EVA02-B and ConvNeXt models with pseudo-labels, **1st place on the private leaderboard with macro F1 0.99836** (public 0.99767). It is described in [`scoremax/README.md`](scoremax/README.md). The rest of this README is the course report from `master` and is unchanged.
+
 The code is PyTorch Lightning with timm and albumentations; every run is tracked in MLflow.
 This README is the project report:
 - what the data looks like;
