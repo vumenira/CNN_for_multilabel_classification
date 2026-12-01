@@ -3,6 +3,8 @@
 Kaggle [cats-and-dogs](https://www.kaggle.com/competitions/cats-and-dogs) ("Cats and Dogs++").
 Each photo has 5 binary labels: **Cat, Dog, Moris, Motya, Biatrix**. Moris and Motya are two particular cats and Biatrix is a particular dog. The metric is **macro F1** over the 5 labels.
 
+> **Final competition result: 1st place on the private leaderboard, macro F1 0.99836** (public 0.99767). That score comes from a later solution, an ensemble of 48 fine-tuned EVA02-B and ConvNeXt models with pseudo-labels. It lives in the [`scoremax`](https://github.com/vumenira/CNN_for_multilabel_classification/tree/scoremax) branch and is described in [`scoremax/README.md`](https://github.com/vumenira/CNN_for_multilabel_classification/blob/scoremax/scoremax/README.md). That branch is a competition run written under a deadline, so its code is rougher than here. `master` holds the course solution and the report below.
+
 The code is PyTorch Lightning with timm and albumentations; every run is tracked in MLflow.
 This README is the project report:
 - what the data looks like;
